@@ -1,13 +1,15 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\User\DashboardController;
 use App\Http\Controllers\User\JadwalBelajarController;
 use App\Http\Controllers\User\MataKuliahController;
+use App\Http\Controllers\User\ScheduleController;
 use App\Http\Controllers\User\TugasController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
 });
 
 Route::middleware('guest')->group(function () {
@@ -22,9 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::middleware('role:user')->group(function () {
-        Route::get('/dashboard', function () {
-            return view('dashboard.pages.user.index');
-        })->name('dashboard');
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('mata-kuliah', MataKuliahController::class)
             ->only(['index', 'store', 'update', 'destroy'])
@@ -49,6 +49,12 @@ Route::middleware('auth')->group(function () {
 
         Route::patch('/manajemen-jadwal-belajar/{jadwal_belajar}/status', [JadwalBelajarController::class, 'updateStatus'])
             ->name('user.jadwal-belajar.status');
+
+        Route::get('/schedule', [ScheduleController::class, 'index'])
+            ->name('user.schedule.index');
+        Route::get('/schedule/detail/{jenis}/{id}', [ScheduleController::class, 'show'])
+            ->whereIn('jenis', ['tugas', 'jadwal_belajar'])
+            ->name('user.schedule.detail');
     });
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
