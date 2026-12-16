@@ -119,6 +119,23 @@ class Account extends Authenticatable
     }
 
     /**
+     * Resolve the student profile for this account, creating one if missing.
+     */
+    public function resolveUserProfile(): User
+    {
+        if ($this->user) {
+            return $this->user;
+        }
+
+        $defaultName = explode('@', $this->email)[0] ?: 'Mahasiswa';
+
+        return $this->user()->firstOrCreate(
+            ['account_id' => $this->id],
+            ['nama' => $defaultName]
+        );
+    }
+
+    /**
      * Get the display name from the linked profile or fall back to email.
      */
     public function getDisplayNameAttribute(): string
