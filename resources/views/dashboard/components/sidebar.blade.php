@@ -4,6 +4,7 @@
     $isDashboardActive = request()->routeIs('dashboard', 'admin.dashboard');
     $isTugasActive = request()->routeIs('user.tugas.*');
     $isJadwalActive = request()->routeIs('user.jadwal-belajar.*');
+    $isScheduleActive = request()->routeIs('user.schedule.*');
     $isMatkulActive = request()->routeIs('user.mata-kuliah.*');
 @endphp
 
@@ -53,7 +54,7 @@
                 </a>
             </li>
             <li>
-                <a href="{{ $account?->isAdmin() ? '#' : route('user.jadwal-belajar.index') }}" class="ssp-nav-link {{ $isJadwalActive ? 'active' : '' }}">
+                <a href="{{ $account?->isAdmin() ? '#' : route('user.schedule.index') }}" class="ssp-nav-link {{ $isScheduleActive ? 'active' : '' }}">
                     <span class="ssp-nav-icon" aria-hidden="true">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
