@@ -2,6 +2,9 @@
     $account = auth()->user();
     $dashboardRoute = $account?->isAdmin() ? route('admin.dashboard') : route('dashboard');
     $isDashboardActive = request()->routeIs('dashboard', 'admin.dashboard');
+    $isTugasActive = request()->routeIs('user.tugas.*');
+    $isJadwalActive = request()->routeIs('user.jadwal-belajar.*');
+    $isMatkulActive = request()->routeIs('user.mata-kuliah.*');
 @endphp
 
 <aside class="ssp-sidebar" aria-label="Navigasi utama">
@@ -26,7 +29,7 @@
                 </a>
             </li>
             <li>
-                <a href="#" class="ssp-nav-link">
+                <a href="{{ $account?->isAdmin() ? '#' : route('user.tugas.index') }}" class="ssp-nav-link {{ $isTugasActive ? 'active' : '' }}">
                     <span class="ssp-nav-icon" aria-hidden="true">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <rect width="18" height="18" x="3" y="3" rx="2"/>
@@ -39,7 +42,7 @@
                 </a>
             </li>
             <li>
-                <a href="#" class="ssp-nav-link">
+                <a href="{{ $account?->isAdmin() ? '#' : route('user.jadwal-belajar.index') }}" class="ssp-nav-link {{ $isJadwalActive ? 'active' : '' }}">
                     <span class="ssp-nav-icon" aria-hidden="true">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -50,7 +53,7 @@
                 </a>
             </li>
             <li>
-                <a href="#" class="ssp-nav-link">
+                <a href="{{ $account?->isAdmin() ? '#' : route('user.jadwal-belajar.index') }}" class="ssp-nav-link {{ $isJadwalActive ? 'active' : '' }}">
                     <span class="ssp-nav-icon" aria-hidden="true">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
@@ -63,6 +66,22 @@
                 </a>
             </li>
         </ul>
+
+        @if (!$account?->isAdmin())
+            <div class="ssp-sidebar-label mt-4">Master Data</div>
+            <ul class="ssp-nav-list">
+                <li>
+                    <a href="{{ route('user.mata-kuliah.index') }}" class="ssp-nav-link {{ $isMatkulActive ? 'active' : '' }}">
+                        <span class="ssp-nav-icon" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                            </svg>
+                        </span>
+                        <span class="ssp-nav-text">Mata Kuliah</span>
+                    </a>
+                </li>
+            </ul>
+        @endif
     </div>
 
     <div class="ssp-sidebar-footer d-none d-lg-flex">

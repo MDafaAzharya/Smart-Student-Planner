@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\User\JadwalBelajarController;
+use App\Http\Controllers\User\MataKuliahController;
+use App\Http\Controllers\User\TugasController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -22,6 +25,30 @@ Route::middleware('auth')->group(function () {
         Route::get('/dashboard', function () {
             return view('dashboard.pages.user.index');
         })->name('dashboard');
+
+        Route::resource('mata-kuliah', MataKuliahController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->names('user.mata-kuliah')
+            ->parameters(['mata-kuliah' => 'mata_kuliah']);
+
+        Route::resource('manajemen-tugas', TugasController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->names('user.tugas')
+            ->parameters(['manajemen-tugas' => 'tugas']);
+
+        Route::patch('/manajemen-tugas/{tugas}/status', [TugasController::class, 'updateStatus'])
+            ->name('user.tugas.status');
+        Route::get('/manajemen-tugas/{tugas}/download/{type}', [TugasController::class, 'download'])
+            ->whereIn('type', ['tugas', 'jawaban'])
+            ->name('user.tugas.download');
+
+        Route::resource('manajemen-jadwal-belajar', JadwalBelajarController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->names('user.jadwal-belajar')
+            ->parameters(['manajemen-jadwal-belajar' => 'jadwal_belajar']);
+
+        Route::patch('/manajemen-jadwal-belajar/{jadwal_belajar}/status', [JadwalBelajarController::class, 'updateStatus'])
+            ->name('user.jadwal-belajar.status');
     });
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
