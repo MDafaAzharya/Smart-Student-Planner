@@ -54,7 +54,8 @@
     }
 
     .ssp-btn-add:hover {
-        color: #FFFFFF;
+        color: var(--ssp-secondary);
+        border: 1px solid var(--ssp-secondary);
         filter: brightness(0.94);
     }
 
