@@ -66,9 +66,8 @@
 
         <div class="d-flex justify-content-end mb-3">
             <a
-                href="#"
+                href="{{ route('password.request') }}"
                 class="auth-forgot-link"
-                data-placeholder-notice="Fitur lupa password belum diaktifkan. Hubungi admin SSP jika membutuhkan bantuan akun."
             >
                 Lupa password?
             </a>
