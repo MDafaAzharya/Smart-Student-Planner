@@ -93,7 +93,7 @@
     }
 
     .ssp-table-wrap {
-        border: 1px solid #E2E8F0;
+        /* border: 1px solid #E2E8F0; */
         border-radius: 12px;
         overflow: hidden;
     }

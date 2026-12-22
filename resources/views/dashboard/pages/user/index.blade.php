@@ -36,8 +36,8 @@
     }
 
     .ssp-btn-add:hover {
-        color: #FFFFFF;
-        filter: brightness(0.94);
+        color: var(--ssp-secondary);
+        border: 1px solid var(--ssp-secondary);
     }
 
     .ssp-stat-card {

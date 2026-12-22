@@ -184,19 +184,23 @@
             min-width: 0;
             display: flex;
             flex-direction: column;
-            background-color: var(--ssp-shell);
+            background-color: var(--ssp-canvas);
         }
 
         /* Header */
         .ssp-header {
             height: var(--ssp-header-height);
-            background-color: var(--ssp-shell);
-            color: #FFFFFF;
+            background-color: #FFFFFF;
+            color: var(--ssp-primary);
             padding: 0 1.75rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
+            border-bottom: 1px solid #EEF2F6;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            position: relative;
+            z-index: 1020;
         }
 
         .ssp-clock-time {
@@ -204,13 +208,13 @@
             font-weight: 700;
             line-height: 1.2;
             letter-spacing: 0.02em;
-            color: #FFFFFF;
+            color: var(--ssp-primary);
             font-variant-numeric: tabular-nums;
         }
 
         .ssp-clock-date {
             font-size: 0.75rem;
-            color: #9BB0CF;
+            color: var(--ssp-text-muted);
             line-height: 1.3;
         }
 
@@ -218,35 +222,36 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background-color: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #DCE6F5;
+            background-color: #F4F7FA;
+            border: 1px solid #E2E8F0;
+            color: var(--ssp-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
 
         .ssp-header-icon-btn:hover {
-            background-color: rgba(255, 255, 255, 0.16);
-            color: #FFFFFF;
+            background-color: #EBF2FA;
+            border-color: #CBD5E1;
+            color: var(--ssp-primary);
         }
 
         .ssp-user-toggle {
             background: transparent;
             border: 0;
-            color: #FFFFFF;
+            color: var(--ssp-primary);
             display: inline-flex;
             align-items: center;
             gap: 0.65rem;
-            padding: 0.25rem 0.4rem;
+            padding: 0.25rem 0.45rem;
             border-radius: 999px;
             cursor: pointer;
             transition: background-color 0.15s ease;
         }
 
         .ssp-user-toggle:hover {
-            background-color: rgba(255, 255, 255, 0.08);
+            background-color: #F4F7FA;
         }
 
         .ssp-avatar {
@@ -265,8 +270,8 @@
 
         .ssp-user-email {
             font-size: 0.83rem;
-            font-weight: 500;
-            color: #E2E8F0;
+            font-weight: 600;
+            color: var(--ssp-primary);
             max-width: 190px;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -277,7 +282,6 @@
         .ssp-content-surface {
             flex: 1;
             background-color: var(--ssp-canvas);
-            border-top-left-radius: 18px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
