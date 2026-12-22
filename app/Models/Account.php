@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Notifications\Auth\ResetPasswordNotification;
 use Database\Factories\AccountFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -141,5 +142,13 @@ class Account extends Authenticatable
     public function getDisplayNameAttribute(): string
     {
         return $this->profile()?->nama ?? $this->email;
+    }
+
+    /**
+     * Send the password reset notification using the SSP email template.
+     */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification((string) $token));
     }
 }

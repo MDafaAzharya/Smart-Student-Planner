@@ -3,13 +3,18 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\ForgotPasswordRequest;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
+use App\Http\Requests\Auth\ResetPasswordRequest;
 use App\Models\Account;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -80,6 +85,77 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('dashboard');
+    }
+
+    /**
+     * Display the forgot-password page.
+     */
+    public function showForgotPasswordForm(): View
+    {
+        return view('auth.pages.forgot-password');
+    }
+
+    /**
+     * Send a password reset link to the given account email.
+     */
+    public function sendResetLinkEmail(ForgotPasswordRequest $request): RedirectResponse
+    {
+        $status = Password::sendResetLink($request->only('email'));
+
+        if ($status === Password::RESET_LINK_SENT) {
+            return back()->with('status', 'Link reset password telah dikirim ke email Anda.');
+        }
+
+        $message = match ($status) {
+            Password::RESET_THROTTLED => 'Terlalu banyak percobaan. Silakan tunggu beberapa saat sebelum mencoba lagi.',
+            default => 'Kami tidak menemukan akun dengan alamat email tersebut.',
+        };
+
+        return back()
+            ->withInput($request->only('email'))
+            ->withErrors(['email' => $message]);
+    }
+
+    /**
+     * Display the change-password form for a password reset token.
+     */
+    public function showResetPasswordForm(Request $request, string $token): View
+    {
+        return view('auth.pages.change-password', [
+            'token' => $token,
+            'email' => (string) $request->query('email', ''),
+        ]);
+    }
+
+    /**
+     * Reset the given account's password using a valid reset token.
+     */
+    public function resetPassword(ResetPasswordRequest $request): RedirectResponse
+    {
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (Account $account, string $password): void {
+                $account->setRememberToken(Str::random(60));
+                $account->editPassword($password);
+
+                event(new PasswordReset($account));
+            }
+        );
+
+        if ($status === Password::PASSWORD_RESET) {
+            return redirect()
+                ->route('login')
+                ->with('status', 'Password berhasil diperbarui. Silakan login dengan password baru Anda.');
+        }
+
+        $message = match ($status) {
+            Password::INVALID_TOKEN => 'Token reset password tidak valid atau sudah kedaluwarsa.',
+            default => 'Gagal mereset password. Pastikan email dan link reset Anda benar.',
+        };
+
+        return back()
+            ->withInput($request->only('email'))
+            ->withErrors(['email' => $message]);
     }
 
     /**
