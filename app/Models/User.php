@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['account_id', 'nama', 'pekerjaan', 'no_telepon', 'institusi'])]
+#[Fillable(['account_id', 'nama', 'pekerjaan', 'no_telepon', 'institusi', 'profile_picture'])]
 class User extends Model
 {
     /** @use HasFactory<UserFactory> */
@@ -50,13 +50,27 @@ class User extends Model
     /**
      * Update student profile attributes.
      *
-     * @param  array{nama?: string, pekerjaan?: ?string, no_telepon?: ?string, institusi?: ?string}  $attributes
+     * @param  array{nama?: string, pekerjaan?: ?string, no_telepon?: ?string, institusi?: ?string, profile_picture?: ?string}  $attributes
      */
     public function editProfile(array $attributes): bool
     {
-        $allowed = ['nama', 'pekerjaan', 'no_telepon', 'institusi'];
+        $allowed = ['nama', 'pekerjaan', 'no_telepon', 'institusi', 'profile_picture'];
         $this->fill(array_intersect_key($attributes, array_flip($allowed)));
 
         return $this->save();
+    }
+
+    /**
+     * Get the public avatar endpoint URL if a profile picture is set.
+     */
+    public function getProfilePictureUrlAttribute(): ?string
+    {
+        if (! $this->profile_picture) {
+            return null;
+        }
+
+        return route('user.profile.avatar', [
+            'v' => $this->updated_at?->timestamp ?? time(),
+        ]);
     }
 }

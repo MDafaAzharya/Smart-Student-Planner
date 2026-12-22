@@ -4,6 +4,8 @@
     $email = $account?->email ?? 'pengguna@email.com';
     $initial = strtoupper(mb_substr($displayName, 0, 1));
     $roleLabel = $account?->isAdmin() ? 'Admin' : 'Mahasiswa';
+    $avatarUrl = $account?->isUser() ? $account->user?->profile_picture_url : null;
+    $profileRoute = $account?->isUser() ? route('user.profile.index') : '#';
 @endphp
 
 <header class="ssp-header">
@@ -29,10 +31,10 @@
 
     <div class="d-flex align-items-center gap-2 gap-sm-3">
         <a
-            href="#"
+            href="{{ $profileRoute }}"
             class="ssp-header-icon-btn text-decoration-none"
-            aria-label="Pengaturan"
-            title="Pengaturan"
+            aria-label="Profil dan Pengaturan"
+            title="Profil & Pengaturan"
         >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
@@ -47,7 +49,11 @@
                 data-bs-toggle="dropdown"
                 aria-expanded="false"
             >
-                <span class="ssp-avatar">{{ $initial }}</span>
+                @if ($avatarUrl)
+                    <img src="{{ $avatarUrl }}" alt="{{ $displayName }}" class="ssp-avatar" style="object-fit: cover;">
+                @else
+                    <span class="ssp-avatar">{{ $initial }}</span>
+                @endif
                 <span class="ssp-user-email d-none d-sm-inline">{{ $email }}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9BB0CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m6 9 6 6 6-6"/>
@@ -63,6 +69,17 @@
                     </span>
                 </li>
                 <li><hr class="dropdown-divider my-1"></li>
+                @if ($account?->isUser())
+                    <li>
+                        <a href="{{ route('user.profile.index') }}" class="dropdown-item small fw-semibold d-flex align-items-center gap-2">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <span>Profil Saya</span>
+                        </a>
+                    </li>
+                @endif
                 <li>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf

@@ -493,12 +493,19 @@
         </div>
 
         <div class="ssp-section-card">
-            <h2 class="ssp-section-title mb-3">Profil pengguna</h2>
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <h2 class="ssp-section-title">Profil pengguna</h2>
+                <a href="{{ route('user.profile.index') }}" class="ssp-pill-link">Edit</a>
+            </div>
 
             <div class="d-flex align-items-center gap-3 pb-3 border-bottom" style="border-color: #EEF2F6 !important;">
-                <span class="ssp-profile-avatar">
-                    {{ strtoupper(mb_substr($student->nama, 0, 1)) }}
-                </span>
+                @if ($student->profile_picture_url)
+                    <img src="{{ $student->profile_picture_url }}" alt="{{ $student->nama }}" class="ssp-profile-avatar" style="object-fit: cover;">
+                @else
+                    <span class="ssp-profile-avatar">
+                        {{ strtoupper(mb_substr($student->nama, 0, 1)) }}
+                    </span>
+                @endif
                 <div class="min-w-0">
                     <div class="fw-bold small text-dark text-truncate">{{ $student->nama }}</div>
                     <div class="text-muted text-truncate" style="font-size: 0.76rem;">{{ $account->email }}</div>
