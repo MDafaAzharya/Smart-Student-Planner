@@ -1,58 +1,144 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+    <img src="public/assets/logo/SSP-Main-Logo.png" width="180" alt="Smart Student Planner Logo">
 </p>
 
-## About Laravel
+<h1 align="center">Smart Student Planner (SSP)</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+    Aplikasi web manajemen produktivitas akademik untuk membantu mahasiswa mengorganisasi tugas, jadwal belajar mandiri, dan tenggat waktu akademik dalam satu platform terintegrasi.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tentang Aplikasi
 
-## Learning Laravel
+**Smart Student Planner (SSP)** adalah aplikasi berbasis web yang dibangun menggunakan **Laravel 13** dengan arsitektur **MVC**. Aplikasi ini dirancang untuk mengatasi permasalahan mahasiswa dalam memantau deadline tugas atau ujian, menyusun jadwal belajar mandiri, serta melihat seluruh aktivitas akademik dalam satu kalender terpusat.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+SSP memisahkan hak akses menjadi dua peran utama:
+- **Mahasiswa (`user`)**: Mengelola mata kuliah, tugas, jadwal belajar, kalender akademik, serta profil pribadi.
+- **Administrator (`admin`)**: Memantau pertumbuhan pengguna terdaftar dan mengelola akun pengguna (mahasiswa maupun admin).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Fitur Utama
 
-## Agentic Development
+### Akses Umum (Autentikasi)
+- **Login & Register:** Masuk atau mendaftar akun baru menggunakan email dan password.
+- **Login / Register Google:** Autentikasi cepat menggunakan akun Google.
+- **Lupa & Reset Password:** Mengirim link reset password ke email untuk mengganti password baru.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Akses Mahasiswa (`user`)
+- **Dashboard:** Menampilkan ringkasan status tugas, deadline terdekat, jadwal hari ini, dan daftar mata kuliah.
+- **Master Data Mata Kuliah:** Mengelola daftar mata kuliah pribadi mahasiswa.
+- **Manajemen Tugas:** Mencatat, memfilter, mengunggah lampiran/jawaban, serta memantau status dan deadline tugas.
+- **Manajemen Jadwal Belajar:** Menyusun jadwal belajar mandiri per mata kuliah dan menandai progres penyelesaiannya.
+- **Schedule (Kalender Akademik):** Menampilkan gabungan tugas dan jadwal belajar dalam tampilan kalender serta daftar deadline mendatang.
+- **Profil Pengguna:** Mengubah informasi pribadi (nama, pekerjaan, no. telepon, institusi, email) dan foto profil.
 
+### Akses Admin (`admin`)
+- **Dashboard Admin:** Menampilkan total akun, jumlah akun per role (`admin` dan `user`), serta grafik pertambahan pendaftar harian.
+- **Management User:** Melihat daftar akun, menambah akun baru (`user` atau `admin`), dan menghapus akun.
+
+---
+
+## Teknologi yang Digunakan
+
+- **Backend:** PHP `^8.3`, Laravel Framework `^13.17` (MVC & Eloquent ORM)
+- **Frontend:** Laravel Blade Template, Bootstrap `5.3.3`, jQuery `3.7.1`, Vanilla JavaScript
+- **Tabel & Visualisasi Data:**
+  - [Yajra Laravel DataTables](https://github.com/yajra/laravel-datatables) (`yajra/laravel-datatables-oracle ^13.3`) + DataTables `2.1.8`
+  - [Chart.js](https://www.chartjs.org/) (`4.4.6`)
+- **Autentikasi Pihak Ketiga:** Laravel Socialite (`laravel/socialite ^5.33`) untuk Google OAuth
+- **Database:** MySQL (didukung juga SQLite untuk development lokal)
+
+---
+
+## Prasyarat Sistem
+
+Pastikan perangkat Anda sudah terpasang:
+- **PHP >= 8.3**
+- **Composer**
+- **MySQL** (misalnya pakai web server Laragon / XAMPP) atau **SQLite**
+- **Git**
+
+---
+
+## Cara Instalasi dari GitHub
+
+### 1. Clone Repository
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/MDafaAzharya/Smart-Student-Planner.git
+cd Smart-Student-Planner
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Install Dependensi PHP
+```bash
+composer install
+```
 
-## Contributing
+### 3. Salin File Environment & Generate App Key
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+> Di Windows PowerShell atau Command Prompt, Anda dapat menggunakan `copy .env.example .env`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Konfigurasi Database di `.env`
+Sesuaikan koneksi database di file `.env` (contoh menggunakan MySQL):
+```env
+APP_NAME="Smart Student Planner"
+APP_URL=http://localhost:8000
 
-## Code of Conduct
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=smart_student_planner
+DB_USERNAME=root
+DB_PASSWORD=
+```
+Pastikan database `smart_student_planner` sudah dibuat terlebih dahulu di MySQL Anda.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 5. (Opsional) Konfigurasi Google OAuth & Email Reset Password
+Jika ingin menggunakan login Google dan pengiriman email reset password, isi variabel berikut di `.env`:
+```env
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
 
-## Security Vulnerabilities
+MAIL_MAILER=smtp
+MAIL_HOST=sandbox.smtp.mailtrap.io
+MAIL_PORT=2525
+MAIL_USERNAME=your-mail-username
+MAIL_PASSWORD=your-mail-password
+MAIL_FROM_ADDRESS="no-reply@ssp.test"
+MAIL_FROM_NAME="${APP_NAME}"
+```
+> Tanpa konfigurasi SMTP, `MAIL_MAILER=log` akan menyimpan email reset password ke `storage/logs/laravel.log`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 6. Jalankan Migrasi & Seeder
+```bash
+php artisan migrate
+```
+Jika ingin langsung mengisi akun demo (`mahasiswa@ssp.test` dan `admin@ssp.test` dengan password default `password`):
+```bash
+php artisan db:seed
+```
 
-## License
+### 7. Buat Storage Symlink & Jalankan Server
+```bash
+php artisan storage:link
+php artisan serve
+```
+Buka aplikasi melalui browser di:
+```text
+http://localhost:8000
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Akun Demo (Jika Menjalankan `db:seed`)
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Mahasiswa (`user`)** | `mahasiswa@ssp.test` | `password` |
+| **Admin (`admin`)** | `admin@ssp.test` | `password` |
