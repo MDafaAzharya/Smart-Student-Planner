@@ -61,13 +61,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 0.75rem 1.25rem;
+            padding: 2.5rem 1.45rem;
             border-bottom: 1px solid var(--ssp-shell-border);
             text-decoration: none;
         }
 
         .ssp-sidebar-brand img {
-            height: 44px;
+            height: 80px;
             width: auto;
             object-fit: contain;
         }
